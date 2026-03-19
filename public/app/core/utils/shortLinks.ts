@@ -42,6 +42,7 @@ const createShortLinkLegacy = async (path: string): Promise<string> => {
 
 // Memoized API call, to not re-execute the same request multiple times
 // this function creates a shortURL using the legacy or the new k8s api depending on the feature toggle
+// Note: memoizeOne is cleared on failure so that the user can retry by calling the function again with the same path
 export const createShortLink = memoizeOne(async (path: string): Promise<string> => {
   try {
     if (config.featureToggles.useKubernetesShortURLsAPI) {
@@ -73,8 +74,9 @@ export const createShortLink = memoizeOne(async (path: string): Promise<string> 
       return await createShortLinkLegacy(path);
     }
   } catch (err) {
+    // Clear the memoized result on failure so the user can retry without a browser refresh
+    createShortLink.clear();
     console.error('Error when creating shortened link: ', err);
-    dispatch(notifyApp(createErrorNotification('Error generating shortened link')));
     throw err; // Re-throw so callers know it failed
   }
 });
@@ -102,8 +104,8 @@ export const createAndCopyShortLink = async (path: string) => {
       dispatch(notifyApp(createSuccessNotification('Shortened link copied to clipboard')));
     }
   } catch (error) {
-    // createShortLink already handles error notifications, just log
     console.error('Error in createAndCopyShortLink:', error);
+    dispatch(notifyApp(createErrorNotification('Error generating shortened link')));
   }
 };
 
