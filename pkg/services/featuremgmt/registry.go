@@ -1801,22 +1801,6 @@ var (
 			Expression:   "true", // enabled by default
 		},
 		{
-			Name:         "kubernetesAuthzApis",
-			Description:  "Deprecated: Use kubernetesAuthzCoreRolesApi, kubernetesAuthzRolesApi, and kubernetesAuthzRoleBindingsApi instead",
-			Stage:        FeatureStageDeprecated,
-			Owner:        identityAccessTeam,
-			HideFromDocs: true,
-			Expression:   "false",
-		},
-		{
-			Name:         "kubernetesAuthZHandlerRedirect",
-			Description:  "Deprecated: Use kubernetesAuthZResourcePermissionsRedirect and kubernetesAuthZRolesRedirect instead",
-			Stage:        FeatureStageDeprecated,
-			Owner:        identityAccessTeam,
-			HideFromDocs: true,
-			Expression:   "false",
-		},
-		{
 			Name:         "kubernetesAuthZResourcePermissionsRedirect",
 			Description:  "Redirects the traffic from the legacy resource permissions endpoints to the new K8s AuthZ endpoints",
 			Stage:        FeatureStageExperimental,
@@ -1825,16 +1809,8 @@ var (
 			Expression:   "false",
 		},
 		{
-			Name:         "kubernetesAuthZRolesRedirect",
-			Description:  "Redirects the traffic from the legacy roles endpoints to the new K8s AuthZ endpoints",
-			Stage:        FeatureStageExperimental,
-			Owner:        identityAccessTeam,
-			HideFromDocs: true,
-			Expression:   "false",
-		},
-		{
-			Name:         "kubernetesAuthZRoleBindingsRedirect",
-			Description:  "Redirects the traffic from the legacy role bindings endpoints to the new K8s AuthZ endpoints",
+			Name:         "kubernetesAuthzRolesAndRoleBindingsRedirect",
+			Description:  "Redirects the traffic from the legacy roles and role bindings endpoints to the new K8s AuthZ endpoints",
 			Stage:        FeatureStageExperimental,
 			Owner:        identityAccessTeam,
 			HideFromDocs: true,
@@ -1888,15 +1864,7 @@ var (
 			HideFromDocs: true,
 			Expression:   "false",
 		},
-		{
-			Name:         "kubernetesAuthnMutation",
-			Description:  "Enables create, delete, and update mutations for resources owned by IAM identity",
-			Stage:        FeatureStageExperimental,
-			Owner:        identityAccessTeam,
-			HideFromDocs: true,
-			Expression:   "false",
-		},
-		{
+			{
 			Name:        "restoreDashboards",
 			Description: "Enables restore deleted dashboards feature",
 			Stage:       FeatureStageExperimental,

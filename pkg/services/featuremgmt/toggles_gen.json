@@ -2482,7 +2482,8 @@
       "metadata": {
         "name": "kubernetesAuthZRoleBindingsRedirect",
         "resourceVersion": "1772825568777",
-        "creationTimestamp": "2026-03-06T19:32:48Z"
+        "creationTimestamp": "2026-03-06T19:32:48Z",
+        "deletionTimestamp": "2026-03-19T17:31:07Z"
       },
       "spec": {
         "description": "Redirects the traffic from the legacy role bindings endpoints to the new K8s AuthZ endpoints",
@@ -2496,7 +2497,8 @@
       "metadata": {
         "name": "kubernetesAuthZRolesRedirect",
         "resourceVersion": "1771434338561",
-        "creationTimestamp": "2026-02-18T17:05:38Z"
+        "creationTimestamp": "2026-02-18T17:05:38Z",
+        "deletionTimestamp": "2026-03-19T17:31:07Z"
       },
       "spec": {
         "description": "Redirects the traffic from the legacy roles endpoints to the new K8s AuthZ endpoints",
@@ -2510,7 +2512,8 @@
       "metadata": {
         "name": "kubernetesAuthnMutation",
         "resourceVersion": "1771434338561",
-        "creationTimestamp": "2025-07-25T15:05:32Z"
+        "creationTimestamp": "2025-07-25T15:05:32Z",
+        "deletionTimestamp": "2026-03-19T17:31:07Z"
       },
       "spec": {
         "description": "Enables create, delete, and update mutations for resources owned by IAM identity",
@@ -2524,7 +2527,8 @@
       "metadata": {
         "name": "kubernetesAuthzApis",
         "resourceVersion": "1771434338561",
-        "creationTimestamp": "2025-06-18T07:43:01Z"
+        "creationTimestamp": "2025-06-18T07:43:01Z",
+        "deletionTimestamp": "2026-03-19T17:31:07Z"
       },
       "spec": {
         "description": "Deprecated: Use kubernetesAuthzCoreRolesApi, kubernetesAuthzRolesApi, and kubernetesAuthzRoleBindingsApi instead",
@@ -2586,6 +2590,20 @@
       },
       "spec": {
         "description": "Registers AuthZ Role Bindings /apis endpoint",
+        "stage": "experimental",
+        "codeowner": "@grafana/identity-access-team",
+        "hideFromDocs": true,
+        "expression": "false"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kubernetesAuthzRolesAndRoleBindingsRedirect",
+        "resourceVersion": "1773941467672",
+        "creationTimestamp": "2026-03-19T17:31:07Z"
+      },
+      "spec": {
+        "description": "Redirects the traffic from the legacy roles and role bindings endpoints to the new K8s AuthZ endpoints",
         "stage": "experimental",
         "codeowner": "@grafana/identity-access-team",
         "hideFromDocs": true,
