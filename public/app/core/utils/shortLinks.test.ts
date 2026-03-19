@@ -60,6 +60,26 @@ describe('createShortLink', () => {
   });
 });
 
+describe('createShortLink retry after failure', () => {
+  it('clears memoized result on failure so retry works', async () => {
+    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    config.featureToggles.useKubernetesShortURLsAPI = true;
+    const { dispatch } = jest.requireMock('app/store/store');
+
+    // First call: API dispatch returns an error result
+    dispatch.mockResolvedValueOnce({ error: { message: 'Service unavailable' } });
+
+    await expect(createShortLink('d/test/dashboard?orgId=1')).rejects.toThrow('Service unavailable');
+
+    // Second call with the same path should retry (not return cached error)
+    const result = await createShortLink('d/test/dashboard?orgId=1');
+    expect(result).toContain('/goto/bewyw48durgu8d');
+
+    consoleErrorSpy.mockRestore();
+  });
+});
+
 describe('createShortLink using k8s API', () => {
   it('creates short link', async () => {
     // Mock window.location for k8s API test

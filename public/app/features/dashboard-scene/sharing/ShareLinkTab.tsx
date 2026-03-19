@@ -66,7 +66,12 @@ export class ShareLinkTab extends SceneObjectBase<ShareLinkTabState> implements 
     let shareUrl = createDashboardShareUrl(dashboard, opts, panel);
 
     if (useShortUrl) {
-      shareUrl = await createShortLink(shareUrl);
+      try {
+        shareUrl = await createShortLink(shareUrl);
+      } catch {
+        // createShortLink already shows an error notification.
+        // Fall back to the long URL so the user still gets a usable link.
+      }
     }
 
     const timeRange = sceneGraph.getTimeRange(panel ?? dashboard);
