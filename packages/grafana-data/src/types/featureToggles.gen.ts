@@ -1146,32 +1146,15 @@ export interface FeatureToggles {
   */
   alertingBulkActionsInUI?: boolean;
   /**
-  * Deprecated: Use kubernetesAuthzCoreRolesApi, kubernetesAuthzRolesApi, and kubernetesAuthzRoleBindingsApi instead
-  * @deprecated
-  * @default false
-  */
-  kubernetesAuthzApis?: boolean;
-  /**
-  * Deprecated: Use kubernetesAuthZResourcePermissionsRedirect and kubernetesAuthZRolesRedirect instead
-  * @deprecated
-  * @default false
-  */
-  kubernetesAuthZHandlerRedirect?: boolean;
-  /**
   * Redirects the traffic from the legacy resource permissions endpoints to the new K8s AuthZ endpoints
   * @default false
   */
   kubernetesAuthZResourcePermissionsRedirect?: boolean;
   /**
-  * Redirects the traffic from the legacy roles endpoints to the new K8s AuthZ endpoints
+  * Redirects the traffic from the legacy roles and role bindings endpoints to the new K8s AuthZ endpoints
   * @default false
   */
-  kubernetesAuthZRolesRedirect?: boolean;
-  /**
-  * Redirects the traffic from the legacy role bindings endpoints to the new K8s AuthZ endpoints
-  * @default false
-  */
-  kubernetesAuthZRoleBindingsRedirect?: boolean;
+  kubernetesAuthzRolesAndRoleBindingsRedirect?: boolean;
   /**
   * Registers AuthZ resource permission /apis endpoints
   * @default false
@@ -1202,11 +1185,6 @@ export interface FeatureToggles {
   * @default false
   */
   kubernetesAuthzRoleBindingsApi?: boolean;
-  /**
-  * Enables create, delete, and update mutations for resources owned by IAM identity
-  * @default false
-  */
-  kubernetesAuthnMutation?: boolean;
   /**
   * Enables restore deleted dashboards feature
   * @default false
